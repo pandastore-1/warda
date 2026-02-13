@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة المحتوى السري</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px;
+        }
+
+        .login-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 25px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        /* الجزء المخفي */
+        #secret-content {
+            display: none;
+            margin-top: 50px;
+            text-align: center;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+            max-width: 1000px;
+        }
+
+        .img-card {
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.5s ease;
+        }
+
+        /* حركات عصرية للصور */
+        .img-card:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .img-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-section" id="login-box">
+        <p>مرحباً بك، يرجى إدخال كلمة السر للوصول إلى المحتوى الخاص.</p>
+        <input type="password" id="passwordInput" placeholder="أدخل كلمة السر هنا...">
+        <br>
+        <button onclick="checkPassword()">دخول</button>
+        <p id="error-msg" style="color: red; display: none; font-size: 14px;">كلمة السر غير صحيحة!</p>
+    </div>
+
+    <div id="secret-content">
+        <h2>  أنتِ جنة أحلامي، وسعادتي في قربك </h2>
+        <p> كم أشتاق أن أصحو في عينيكِ، وأغفو بين ذراعيكِ  </p>
+        
+        <div class="gallery">
+            <div class="img-card"><img src="https://surveyheartmedia.s3.ap-south-1.amazonaws.com/files/cd0c33b0594e4433d1a8ca61f11ef7/698f9b8f46f83ad277e38989/sh_1771020941745.jpg" alt="Image 1"></div>
+            <div class="img-card"><img src="https://surveyheartmedia.s3.ap-south-1.amazonaws.com/files/cd0c33b0594e4433d1a8ca61f11ef7/698f9b8f46f83ad277e38989/sh_1771019397043.jpeg" alt="Image 2"></div>
+            <div class="img-card"><img src="https://surveyheartmedia.s3.ap-south-1.amazonaws.com/files/cd0c33b0594e4433d1a8ca61f11ef7/698f9b8f46f83ad277e38989/sh_1771019397534.jpeg" alt="Image 3"></div>
+            <div class="img-card"><img src="https://surveyheartmedia.s3.ap-south-1.amazonaws.com/files/cd0c33b0594e4433d1a8ca61f11ef7/698f9b8f46f83ad277e38989/sh_1771020941727.jpg" alt="Image 4"></div>
+            <div class="img-card"><img src="https://surveyheartmedia.s3.ap-south-1.amazonaws.com/files/cd0c33b0594e4433d1a8ca61f11ef7/698f9bc7e0989cba8cebca40/sh_1771019645549.jpeg" alt="Image 5"></div>
+            <div class="img-card"><img src="https://surveyheartmedia.s3.ap-south-1.amazonaws.com/files/cd0c33b0594e4433d1a8ca61f11ef7/698fa416247da1e2ca9541b7/sh_1771021369080.jpeg" alt="Image 6"></div>
+        
+            
+        </div>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const pass = document.getElementById('passwordInput').value;
+            const correctPass = "Ww192002";
+            
+            if (pass === correctPass) {
+                document.getElementById('login-box').style.display = 'none';
+                document.getElementById('secret-content').style.display = 'block';
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+    </script>
+
+</body>
+</html>
